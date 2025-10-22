@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Build your first squad — nearshore BOT for startups</title>
+<meta name="description" content="Build small engineering squads (2–3 people) in Tijuana — same timezone as California. Build faster, reduce burn rate. Early access & pilots." />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220;
+    --muted:#9aa4b2;
+    --accent:#7c3aed;
+    --accent-2:#06b6d4;
+    --glass: rgba(255,255,255,0.03);
+    --radius:12px;
+    --max-width:1080px;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background:linear-gradient(180deg,#071021 0%, #07172a 60%);
+    color:#e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+    padding:40px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+  .container{
+    width:100%;
+    max-width:var(--max-width);
+  }
+
+  /* Header / Nav */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:28px;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo{
+    width:48px;height:48px;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    color:white;
+    font-size:18px;
+    box-shadow:0 6px 18px rgba(124,58,237,0.14);
+  }
+  .brand h1{font-size:16px;margin:0}
+  .brand p{margin:0;color:var(--muted);font-size:13px}
+
+  nav a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:14px;
+    margin-left:18px;
+  }
+
+  /* Hero */
+  .hero{
+    display:flex;
+    gap:28px;
+    align-items:stretch;
+    margin-bottom:32px;
+    flex-wrap:wrap;
+  }
+  .hero-left{
+    flex:1 1 480px;
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:28px;
+    box-shadow: 0 6px 24px rgba(3,6,23,0.5);
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .kicker{
+    display:inline-block;
+    background:var(--glass);
+    color:var(--accent);
+    padding:6px 10px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:13px;
+  }
+  .hero-left h2{
+    margin:16px 0 8px 0;
+    font-size:26px;
+    line-height:1.05;
+  }
+  .hero-left p.lead{
+    color:var(--muted);
+    margin:0 0 18px 0;
+  }
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;
+    gap:10px;
+    align-items:center;
+    padding:12px 16px;
+    border-radius:10px;
+    font-weight:600;
+    cursor:pointer;
+    border:0;
+  }
+  .btn-primary{
+    background:linear-gradient(90deg,var(--accent),#5b21b6);
+    color:white;
+    box-shadow:0 8px 28px rgba(124,58,237,0.18);
+  }
+  .btn-ghost{
+    background:transparent;
+    color:var(--muted);
+    border:1px solid rgba(255,255,255,0.04);
+  }
+  .benefits{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0,1fr));
+    gap:12px;
+    margin-top:18px;
+  }
+  .benefit{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    padding:12px;
+    border-radius:8px;
+    font-size:14px;
+    color:var(--muted);
+  }
+
+  /* Hero right - form */
+  .hero-right{
+    width:360px;
+    min-width:280px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;
+    padding:18px;
+    border:1px solid rgba(255,255,255,0.03);
+    align-self:flex-start;
+  }
+  form label{font-size:13px;color:var(--muted);display:block;margin-bottom:6px}
+  input[type="text"], input[type="email"], select, textarea{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.04);
+    background:transparent;
+    color:inherit;
+    margin-bottom:12px;
+    font-size:14px;
+  }
+  textarea{min-height:90px;resize:vertical}
+  .small{font-size:13px;color:var(--muted);margin-bottom:12px}
+
+  .note{
+    font-size:12px;color:var(--muted);
+    margin-top:12px;
+  }
+
+  /* How it works + pricing */
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:24px;
+    align-items:start;
+  }
+  .card{
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+  }
+  .steps{display:grid;gap:10px}
+  .step{display:flex;gap:12px;align-items:flex-start}
+  .step .num{
+    width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,0.03);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);
+  }
+  .price{font-size:20px;font-weight:700;margin:8px 0}
+  .price-sub{color:var(--muted);font-size:13px}
+
+  /* FAQ */
+  .faq{display:grid;gap:10px;margin-top:20px}
+  details{background:rgba(255,255,255,0.01);padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.02)}
+  summary{cursor:pointer;font-weight:600}
+
+  /* Footer */
+  footer{margin-top:40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  a.link{color:var(--accent);text-decoration:none;font-weight:600}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    .hero{flex-direction:column}
+    .hero-right{width:100%}
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo" aria-hidden="true">SB</div>
+        <div>
+          <h1>Squad Builder</h1>
+          <p>Nearshore squads — Tijuana · Same timezone as CA</p>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#signup">Early access</a>
+      </nav>
+    </header>
+
+    <section class="hero" aria-label="Hero">
+      <div class="hero-left" aria-hidden="false">
+        <span class="kicker">Early access</span>
+        <h2>Build your first startup squad in 3 weeks — nearshore, same timezone</h2>
+        <p class="lead">Small, vetted engineering teams (2–3 people) based in Tijuana that plug into your workflow. Ship faster, reduce burn, keep control.</p>
+
+        <div class="cta-row" role="group" aria-label="Call to actions">
+          <button class="btn btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Join early access</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">How it works</button>
+        </div>
+
+        <div class="benefits" aria-hidden="false">
+          <div class="benefit"><strong>3–4 week setup</strong><br><span class="small">Get a working squad fast — we source, vet and onboard.</span></div>
+          <div class="benefit"><strong>Same timezone</strong><br><span class="small">No awkward calls. Real-time collaboration with CA hours.</span></div>
+          <div class="benefit"><strong>Lower burn</strong><br><span class="small">Stretch runway — hire 3 engineers for the cost of 2 in SF.</span></div>
+          <div class="benefit"><strong>Transfer option</strong><br><span class="small">If you grow, you can bring the team in-house with a transparent fee.</span></div>
+        </div>
+      </div>
+
+      <aside class="hero-right card" id="signup" aria-label="Signup form">
+        <h3 style="margin-top:0">Request early access</h3>
+        <p class="small">No obligation. We'll contact a few founders to run a pilot program.</p>
+
+        <form id="leadForm" onsubmit="return handleSubmit(event)" method="post" novalidate>
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@startup.com" required>
+
+          <label for="stage">Stage</label>
+          <select id="stage" name="stage" required>
+            <option value="">Select stage</option>
+            <option>Pre-seed</option>
+            <option>Seed</option>
+            <option>Series A+</option>
+            <option>Bootstrapped</option>
+          </select>
+
+          <label for="what">What are you building?</label>
+          <textarea id="what" name="what" placeholder="One short sentence" required></textarea>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="btn btn-primary" type="submit">Join early access</button>
+            <button type="button" class="btn btn-ghost" onclick="copyEmail()">Contact</button>
+          </div>
+
+          <p class="note">One-time setup fee (pilot): <strong>$2,000</strong>. Typical monthly retainer for a 3-person squad: <strong>$13,500/month</strong>. We also offer 6- and 12-month contracts.</p>
+        </form>
+      </aside>
+    </section>
+
+    <section class="grid" id="how" aria-label="How it works and pricing">
+      <main class="card">
+        <h3 style="margin-top:0">How it works — Build • Operate • Transfer</h3>
+        <div class="steps">
+          <div class="step"><div class="num">1</div><div><strong>Build</strong><div class="small">We source, interview, and place a 2–3 person squad aligned with your stack and goals.</div></div></div>
+          <div class="step"><div class="num">2</div><div><strong>Operate</strong><div class="small">We manage payroll, HR and operations. You manage product and priorities.</div></div></div>
+          <div class="step"><div class="num">3</div><div><strong>Transfer</strong><div class="small">If you grow, absorb the team. We offer a clear transfer fee to hand over contracts.</div></div></div>
+        </div>
+
+        <h4 style="margin-top:18px">Why Tijuana?</h4>
+        <p class="small">Close to California timezones, bilingual engineers, strong local talent pool, and cost advantages. You gain collaboration hours overlap without the overhead.</p>
+
+        <h4 style="margin-top:18px">Pilot example</h4>
+        <p class="small">3-person squad pilot (12 months): Setup fee $2,000 + $13,500/month. Staffing, HR, remote office support included. Transfer fee at termination: 1 month per engineer (optional).</p>
+
+        <div style="margin-top:14px">
+          <h4>FAQ</h4>
+          <div class="faq">
+            <details><summary>How quickly can you start?</summary><p class="small">We typically place squads in 3–4 weeks after kickoff and setup fee payment.</p></details>
+            <details><summary>Do you hire contractors or employees?</summary><p class="small">We start with contractors or local hires depending on the engagement; our goal is to provide payroll and benefits where appropriate.</p></details>
+            <details><summary>Can I interview candidates?</summary><p class="small">Yes — founders review final candidates and conduct technical interviews before onboarding.</p></details>
+          </div>
+        </div>
+      </main>
+
+      <aside class="card" id="pricing" aria-labelledby="pricing-title" role="complementary">
+        <h3 id="pricing-title">Pricing snapshot</h3>
+        <div class="price">$2,000 <span class="price-sub">one-time setup fee</span></div>
+        <div class="price">$13,500 <span class="price-sub">monthly (3-person squad)</span></div>
+        <div class="small" style="margin-top:12px">Custom pricing available for 2-person squads, designers, or longer commitments (6/12 months). Transfer fee: 1 month per engineer.</div>
+        <div style="margin-top:16px">
+          <button class="btn btn-primary" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Request pilot</button>
+        </div>
+      </aside>
+    </section>
+
+    <footer>
+      <div>&copy; <span id="year"></span> Squad Builder — Tijuana · <a class="link" href="mailto:hello@squadbuilder.example">hello@squadbuilder.example</a></div>
+      <div>Built for founders · <a class="link" href="#how">How it works</a></div>
+    </footer>
+  </div>
+
+<script>
+  // small helpers
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function copyEmail(){
+    const email = 'hello@squadbuilder.example';
+    navigator.clipboard?.writeText(email).then(()=> alert('Email copied: ' + email)).catch(()=> alert('hello@squadbuilder.example'));
+  }
+
+  // Basic form handler: validate and open mailto as fallback.
+  function handleSubmit(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const stage = document.getElementById('stage').value;
+    const what = document.getElementById('what').value.trim();
+
+    if(!name || !email || !stage || !what){
+      alert('Please complete all fields.');
+      return false;
+    }
+    // Simple email pattern
+    if(!/^\S+@\S+\.\S+$/.test(email)){
+      alert('Please enter a valid email.');
+      return false;
+    }
+
+    // Replace with real form POST or integrate Netlify / Tally / Zapier here.
+    // For demo, create mailto
+    const subj = encodeURIComponent('Early access request — Squad Builder');
+    const body = encodeURIComponent(`Name: \${name}%0AEmail: \${email}%0AStage: \${stage}%0AWhat: \${what}%0A%0A(Submitted from landing page)`);
+    window.location.href = 'mailto:hello@squadbuilder.example?subject=' + subj + '&body=' + body;
+    return false;
+  }
+</script>
+</body>
+</html>
