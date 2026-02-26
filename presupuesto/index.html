@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Presupuesto - Alphabiohack / Perfiles Dinámicos</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 40px;
+    color: #333;
+    line-height: 1.6;
+}
+h1, h2 {
+    margin-bottom: 8px;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    font-size: 14px;
+}
+th {
+    background-color: #f5f5f5;
+}
+.section {
+    margin-top: 40px;
+}
+.total {
+    font-weight: bold;
+    font-size: 18px;
+    text-align: right;
+    margin-top: 20px;
+}
+.footer {
+    margin-top: 50px;
+    font-size: 13px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📦 Presupuesto</h1>
+<h2>Implementacion de Perfiles Dinámicos Multi-Usuario para Alphabiohack</h2>
+
+<p>
+Implementación de multiusuario con perfiles públicos dinámicos,
+reservas independientes por usuario, sincronización Auth + DB,
+internacionalización y pruebass.
+</p>
+
+<div class="section">
+<h2>💼 Desglose por Bloques</h2>
+
+<table>
+<tr>
+<th>Bloque</th>
+<th>Descripción</th>
+<th>Horas Estimadas</th>
+<th>Costo (MXN)</th>
+</tr>
+
+<tr>
+<td>1. Sincronización Auth + DB</td>
+<td>Corrección del flujo de registro de usuario en DB. <p>*NOTA: Actualmente hay un error al hacer el registro del usuario, no se da de alta el usuario en la db y no carga la info, solo se da de alta en auth/supabase.</td>
+<td>8 hrs</td>
+<td>$2,800</td>
+</tr>
+
+<tr>
+<td>2. Base de Datos y Slug Único</td>
+<td>Campo username único, generación en perfil y DB.</td>
+<td>6 hrs</td>
+<td>$2,100</td>
+</tr>
+
+<tr>
+<td>3. Páginas Dinámicas</td>
+<td>Implementación de /[username], /contact y /booking dinámicos.</td>
+<td>12 hrs</td>
+<td>$4,200</td>
+</tr>
+
+<tr>
+<td>4. Nombre de URL</td>
+<td>Validación de username único.</td>
+<td>8 hrs</td>
+<td>$2,800</td>
+</tr>
+
+<tr>
+<td>5. Homepage </td>
+<td>Separación de homepage.</td>
+<td>4 hrs</td>
+<td>$1,400</td>
+</tr>
+
+<tr>
+<td>6. Booking Multiusuario</td>
+<td>Reservas vinculadas correctamente por usuario.</td>
+<td>16 hrs</td>
+<td>$5,600</td>
+</tr>
+
+<tr>
+<td>7. Internacionalización</td>
+<td>Rutas dinámicas traducidas correctamente en ES/EN.</td>
+<td>6 hrs</td>
+<td>$2,100</td>
+</tr>
+
+<tr>
+<td>8. Refactor de Datos Estáticos</td>
+<td>Los datos públicos del perfil sean completamente dinámicos y gestionados desde la base de datos.</td>
+<td>6 hrs</td>
+<td>$2,100</td>
+</tr>
+
+<tr>
+<td>9. Testing Integral</td>
+<td>Pruebas multiusuario, validación de errores.</td>
+<td>8 hrs</td>
+<td>$2,800</td>
+</tr>
+
+</table>
+
+<div class="total">
+TOTAL ESTIMADO: 74 horas — $25,900 MXN
+<br>
+(Tarifa base: $350 MXN/hora)
+</div>
+
+</div>
+
+<hr>
+
+<div class="section">
+<h2>Tabla Resumen de Archivos</h2>
+<p>Desglose detallado de archivos a modificar y crear:</p>
+
+<table>
+<tr>
+<th>Categoría</th>
+<th>Acción</th>
+<th>Archivos</th>
+</tr>
+
+<tr>
+<td>Rutas</td>
+<td>Modificar</td>
+<td>routing.ts, routes.ts</td>
+</tr>
+
+<tr>
+<td>Rutas</td>
+<td>Crear</td>
+<td>page.tsx, etc (3 archivos)</td>
+</tr>
+
+<tr>
+<td>Componentes</td>
+<td>Modificar</td>
+<td>4 componentes</td>
+</tr>
+
+<tr>
+<td>Componentes</td>
+<td>Crear</td>
+<td>3 componentes nuevos</td>
+</tr>
+
+<tr>
+<td>API</td>
+<td>Crear</td>
+<td>3 endpoints nuevos</td>
+</tr>
+
+<tr>
+<td>Services</td>
+<td>Crear</td>
+<td>1 servicio nuevo</td>
+</tr>
+
+<tr>
+<td>Hooks</td>
+<td>Crear</td>
+<td>2 hooks nuevos</td>
+</tr>
+
+<tr>
+<td>Types</td>
+<td>Crear</td>
+<td>1 archivo nuevo</td>
+</tr>
+
+<tr>
+<td>BD</td>
+<td>Modificar</td>
+<td>schema.prisma</td>
+</tr>
+
+<tr>
+<td>BD</td>
+<td>Crear</td>
+<td>Migración</td>
+</tr>
+
+<tr>
+<td>Constants</td>
+<td>Modificar</td>
+<td>index.ts</td>
+</tr>
+
+<tr>
+<td>Middleware</td>
+<td>Modificar</td>
+<td>middleware.ts</td>
+</tr>
+
+<tr>
+<td>i18n</td>
+<td>Modificar</td>
+<td>2 archivos JSON</td>
+</tr>
+
+<tr>
+<td>Docs</td>
+<td>Crear</td>
+<td>2 documentos</td>
+</tr>
+
+<tr>
+<td style="font-weight: bold;">TOTAL</td>
+<td style="font-weight: bold;">25-30 archivos</td>
+<td style="font-weight: bold;">a modificar/crear</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+<h2> Condiciones</h2>
+<ul>
+<li>50% anticipo, 50% contra entrega.</li>
+<li>No incluye infraestructura ni servicios externos.</li>
+<li>Incluye 15 días de soporte post-lanzamiento.</li>
+<li>Cambios de alcance requieren re-estimación.</li>
+</ul>
+</div>
+
+<div class="footer">
+Presupuesto válido por 30 días.<br>
+Fecha: _____________________<br>
+Preparado por: _____________________
+</div>
+
+</body>
+</html>
